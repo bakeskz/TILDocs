@@ -81,6 +81,10 @@ Tests build synthetic documents in temporary directories; real personal or gover
 
 The suite executes the real OCR engine against Kazakh PNG, Russian JPEG, mixed-language transparent PNG, EXIF-rotated photo, multi-page TIFF, and a PDF with native text plus a scanned page. It checks required phrases/dates, section order, and a character error rate (CER) of at most 5% on these controlled fixtures. This is a regression test, not an accuracy guarantee for handwriting, degraded scans, or arbitrary documents.
 
+## Comparative evaluation
+
+See [the reproducible OCR benchmark](benchmarks/README.md) for an honest comparison with raw and independently normalized Tesseract.
+
 ## Roadmap
 
 - Improve extraction of mixed-layout and scanned PDFs.
