@@ -1,0 +1,1000 @@
+{
+  "tildocs_version": "0.2.0",
+  "tesseract_version": "tesseract 5.5.0",
+  "languages": "kaz+rus+eng",
+  "cases": 30,
+  "summary": {
+    "all": {
+      "raw_tesseract": {
+        "cer": 0.1883,
+        "fields_ok": 88,
+        "fields_total": 110,
+        "median_seconds": 0.1923
+      },
+      "normalized_tesseract": {
+        "cer": 0.0081,
+        "fields_ok": 109,
+        "fields_total": 110,
+        "median_seconds": 0.2031
+      },
+      "tildocs": {
+        "cer": 0.0081,
+        "fields_ok": 109,
+        "fields_total": 110,
+        "median_seconds": 0.2204
+      }
+    },
+    "clean": {
+      "raw_tesseract": {
+        "cer": 0.0014,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.1808
+      },
+      "normalized_tesseract": {
+        "cer": 0.0014,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2126
+      },
+      "tildocs": {
+        "cer": 0.0014,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2271
+      }
+    },
+    "small": {
+      "raw_tesseract": {
+        "cer": 0.0027,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.1673
+      },
+      "normalized_tesseract": {
+        "cer": 0.0027,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.1837
+      },
+      "tildocs": {
+        "cer": 0.0027,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2006
+      }
+    },
+    "low_contrast": {
+      "raw_tesseract": {
+        "cer": 0.0163,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2368
+      },
+      "normalized_tesseract": {
+        "cer": 0.0163,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2064
+      },
+      "tildocs": {
+        "cer": 0.0163,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2197
+      }
+    },
+    "skew_blur": {
+      "raw_tesseract": {
+        "cer": 0.019,
+        "fields_ok": 21,
+        "fields_total": 22,
+        "median_seconds": 0.1802
+      },
+      "normalized_tesseract": {
+        "cer": 0.019,
+        "fields_ok": 21,
+        "fields_total": 22,
+        "median_seconds": 0.2139
+      },
+      "tildocs": {
+        "cer": 0.019,
+        "fields_ok": 21,
+        "fields_total": 22,
+        "median_seconds": 0.2442
+      }
+    },
+    "phone_exif": {
+      "raw_tesseract": {
+        "cer": 0.9023,
+        "fields_ok": 1,
+        "fields_total": 22,
+        "median_seconds": 0.2905
+      },
+      "normalized_tesseract": {
+        "cer": 0.0014,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2087
+      },
+      "tildocs": {
+        "cer": 0.0014,
+        "fields_ok": 22,
+        "fields_total": 22,
+        "median_seconds": 0.2414
+      }
+    },
+    "kk-memo": {
+      "raw_tesseract": {
+        "cer": 0.1913,
+        "fields_ok": 12,
+        "fields_total": 15,
+        "median_seconds": 0.1953
+      },
+      "normalized_tesseract": {
+        "cer": 0.0035,
+        "fields_ok": 15,
+        "fields_total": 15,
+        "median_seconds": 0.2244
+      },
+      "tildocs": {
+        "cer": 0.0035,
+        "fields_ok": 15,
+        "fields_total": 15,
+        "median_seconds": 0.2212
+      }
+    },
+    "kk-order": {
+      "raw_tesseract": {
+        "cer": 0.1782,
+        "fields_ok": 16,
+        "fields_total": 20,
+        "median_seconds": 0.1817
+      },
+      "normalized_tesseract": {
+        "cer": 0.0,
+        "fields_ok": 20,
+        "fields_total": 20,
+        "median_seconds": 0.1906
+      },
+      "tildocs": {
+        "cer": 0.0,
+        "fields_ok": 20,
+        "fields_total": 20,
+        "median_seconds": 0.1978
+      }
+    },
+    "ru-memo": {
+      "raw_tesseract": {
+        "cer": 0.1879,
+        "fields_ok": 15,
+        "fields_total": 20,
+        "median_seconds": 0.1718
+      },
+      "normalized_tesseract": {
+        "cer": 0.0138,
+        "fields_ok": 19,
+        "fields_total": 20,
+        "median_seconds": 0.1837
+      },
+      "tildocs": {
+        "cer": 0.0138,
+        "fields_ok": 19,
+        "fields_total": 20,
+        "median_seconds": 0.2095
+      }
+    },
+    "ru-order": {
+      "raw_tesseract": {
+        "cer": 0.1935,
+        "fields_ok": 16,
+        "fields_total": 20,
+        "median_seconds": 0.1786
+      },
+      "normalized_tesseract": {
+        "cer": 0.0032,
+        "fields_ok": 20,
+        "fields_total": 20,
+        "median_seconds": 0.218
+      },
+      "tildocs": {
+        "cer": 0.0032,
+        "fields_ok": 20,
+        "fields_total": 20,
+        "median_seconds": 0.2107
+      }
+    },
+    "kk-ru-mixed": {
+      "raw_tesseract": {
+        "cer": 0.1842,
+        "fields_ok": 16,
+        "fields_total": 20,
+        "median_seconds": 0.1882
+      },
+      "normalized_tesseract": {
+        "cer": 0.0014,
+        "fields_ok": 20,
+        "fields_total": 20,
+        "median_seconds": 0.2235
+      },
+      "tildocs": {
+        "cer": 0.0014,
+        "fields_ok": 20,
+        "fields_total": 20,
+        "median_seconds": 0.2562
+      }
+    },
+    "kk-ru-en-mixed": {
+      "raw_tesseract": {
+        "cer": 0.1952,
+        "fields_ok": 13,
+        "fields_total": 15,
+        "median_seconds": 0.256
+      },
+      "normalized_tesseract": {
+        "cer": 0.0274,
+        "fields_ok": 15,
+        "fields_total": 15,
+        "median_seconds": 0.2778
+      },
+      "tildocs": {
+        "cer": 0.0274,
+        "fields_ok": 15,
+        "fields_total": 15,
+        "median_seconds": 0.2745
+      }
+    }
+  },
+  "rows": [
+    {
+      "fixture": "kk-memo",
+      "variant": "clean",
+      "raw_tesseract": {
+        "char_errors": 1,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.1953
+      },
+      "normalized_tesseract": {
+        "char_errors": 1,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2615
+      },
+      "tildocs": {
+        "char_errors": 1,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2555
+      }
+    },
+    {
+      "fixture": "kk-memo",
+      "variant": "small",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.4154
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2184
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.1805
+      }
+    },
+    {
+      "fixture": "kk-memo",
+      "variant": "low_contrast",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2002
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.3175
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.1812
+      }
+    },
+    {
+      "fixture": "kk-memo",
+      "variant": "skew_blur",
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.185
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2244
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2764
+      }
+    },
+    {
+      "fixture": "kk-memo",
+      "variant": "phone_exif",
+      "normalized_tesseract": {
+        "char_errors": 1,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.1939
+      },
+      "tildocs": {
+        "char_errors": 1,
+        "reference_chars": 115,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2212
+      },
+      "raw_tesseract": {
+        "char_errors": 109,
+        "reference_chars": 115,
+        "fields_ok": 0,
+        "fields_total": 3,
+        "seconds": 0.279
+      }
+    },
+    {
+      "fixture": "kk-order",
+      "variant": "clean",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1813
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1728
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1908
+      }
+    },
+    {
+      "fixture": "kk-order",
+      "variant": "small",
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1403
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1502
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1738
+      }
+    },
+    {
+      "fixture": "kk-order",
+      "variant": "low_contrast",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1871
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2286
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2061
+      }
+    },
+    {
+      "fixture": "kk-order",
+      "variant": "skew_blur",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2145
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1817
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2027
+      }
+    },
+    {
+      "fixture": "kk-order",
+      "variant": "phone_exif",
+      "raw_tesseract": {
+        "char_errors": 106,
+        "reference_chars": 119,
+        "fields_ok": 0,
+        "fields_total": 4,
+        "seconds": 0.2859
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1906
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 119,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1978
+      }
+    },
+    {
+      "fixture": "ru-memo",
+      "variant": "clean",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1831
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.201
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1718
+      }
+    },
+    {
+      "fixture": "ru-memo",
+      "variant": "small",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1637
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1404
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1676
+      }
+    },
+    {
+      "fixture": "ru-memo",
+      "variant": "low_contrast",
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2538
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1949
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2103
+      }
+    },
+    {
+      "fixture": "ru-memo",
+      "variant": "skew_blur",
+      "normalized_tesseract": {
+        "char_errors": 8,
+        "reference_chars": 116,
+        "fields_ok": 3,
+        "fields_total": 4,
+        "seconds": 0.1837
+      },
+      "tildocs": {
+        "char_errors": 8,
+        "reference_chars": 116,
+        "fields_ok": 3,
+        "fields_total": 4,
+        "seconds": 0.2095
+      },
+      "raw_tesseract": {
+        "char_errors": 8,
+        "reference_chars": 116,
+        "fields_ok": 3,
+        "fields_total": 4,
+        "seconds": 0.1606
+      }
+    },
+    {
+      "fixture": "ru-memo",
+      "variant": "phone_exif",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2747
+      },
+      "raw_tesseract": {
+        "char_errors": 101,
+        "reference_chars": 116,
+        "fields_ok": 0,
+        "fields_total": 4,
+        "seconds": 0.2952
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 116,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1916
+      }
+    },
+    {
+      "fixture": "ru-order",
+      "variant": "clean",
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1734
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2315
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2392
+      }
+    },
+    {
+      "fixture": "ru-order",
+      "variant": "small",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1669
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1828
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1541
+      }
+    },
+    {
+      "fixture": "ru-order",
+      "variant": "low_contrast",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2107
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.192
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.218
+      }
+    },
+    {
+      "fixture": "ru-order",
+      "variant": "skew_blur",
+      "raw_tesseract": {
+        "char_errors": 2,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1786
+      },
+      "normalized_tesseract": {
+        "char_errors": 2,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2035
+      },
+      "tildocs": {
+        "char_errors": 2,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1965
+      }
+    },
+    {
+      "fixture": "ru-order",
+      "variant": "phone_exif",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2948
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2267
+      },
+      "raw_tesseract": {
+        "char_errors": 118,
+        "reference_chars": 124,
+        "fields_ok": 0,
+        "fields_total": 4,
+        "seconds": 0.3181
+      }
+    },
+    {
+      "fixture": "kk-ru-mixed",
+      "variant": "clean",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.215
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1882
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1936
+      }
+    },
+    {
+      "fixture": "kk-ru-mixed",
+      "variant": "small",
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1877
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1999
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2196
+      }
+    },
+    {
+      "fixture": "kk-ru-mixed",
+      "variant": "low_contrast",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2776
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2857
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2198
+      }
+    },
+    {
+      "fixture": "kk-ru-mixed",
+      "variant": "skew_blur",
+      "tildocs": {
+        "char_errors": 1,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2739
+      },
+      "raw_tesseract": {
+        "char_errors": 1,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.1775
+      },
+      "normalized_tesseract": {
+        "char_errors": 1,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.3164
+      }
+    },
+    {
+      "fixture": "kk-ru-mixed",
+      "variant": "phone_exif",
+      "raw_tesseract": {
+        "char_errors": 127,
+        "reference_chars": 139,
+        "fields_ok": 0,
+        "fields_total": 4,
+        "seconds": 0.3216
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2235
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 139,
+        "fields_ok": 4,
+        "fields_total": 4,
+        "seconds": 0.2562
+      }
+    },
+    {
+      "fixture": "kk-ru-en-mixed",
+      "variant": "clean",
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.313
+      },
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.3094
+      },
+      "raw_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2743
+      }
+    },
+    {
+      "fixture": "kk-ru-en-mixed",
+      "variant": "small",
+      "tildocs": {
+        "char_errors": 2,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2577
+      },
+      "raw_tesseract": {
+        "char_errors": 2,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.22
+      },
+      "normalized_tesseract": {
+        "char_errors": 2,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.206
+      }
+    },
+    {
+      "fixture": "kk-ru-en-mixed",
+      "variant": "low_contrast",
+      "raw_tesseract": {
+        "char_errors": 12,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2804
+      },
+      "normalized_tesseract": {
+        "char_errors": 12,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2778
+      },
+      "tildocs": {
+        "char_errors": 12,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.3262
+      }
+    },
+    {
+      "fixture": "kk-ru-en-mixed",
+      "variant": "skew_blur",
+      "normalized_tesseract": {
+        "char_errors": 3,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2526
+      },
+      "tildocs": {
+        "char_errors": 3,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.2745
+      },
+      "raw_tesseract": {
+        "char_errors": 3,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.1926
+      }
+    },
+    {
+      "fixture": "kk-ru-en-mixed",
+      "variant": "phone_exif",
+      "tildocs": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.256
+      },
+      "raw_tesseract": {
+        "char_errors": 104,
+        "reference_chars": 124,
+        "fields_ok": 1,
+        "fields_total": 3,
+        "seconds": 0.256
+      },
+      "normalized_tesseract": {
+        "char_errors": 0,
+        "reference_chars": 124,
+        "fields_ok": 3,
+        "fields_total": 3,
+        "seconds": 0.3655
+      }
+    }
+  ]
+}
