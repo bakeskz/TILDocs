@@ -1,5 +1,7 @@
 # TILDocs
 
+[Қазақша](README.kk.md) · [Русский](README.ru.md)
+
 Local document extraction for multilingual workflows. TIL means language in Kazakh.
 
 TILDocs is a small Python toolkit that turns Word, Excel, PDF and scanned images into searchable text and structured JSON. Built for document workflows where Kazakh and Russian frequently appear together. It runs without an account or cloud API.
@@ -21,10 +23,12 @@ For OCR, install [Tesseract](https://tesseract-ocr.github.io/) and the language 
 
 ```sh
 sudo apt install tesseract-ocr tesseract-ocr-kaz tesseract-ocr-rus tesseract-ocr-eng
-tesseract --list-langs
+tildocs --list-languages
 ```
 
 On Windows, install Tesseract, place its executable on PATH, and ensure the three language data files are installed. No OCR data is bundled.
+
+Version 0.2 adds language verification, corrected photo orientation and transparent backgrounds, higher-quality bounded PDF rendering, and multi-page TIFF extraction. All processing remains local.
 
 ## CLI
 
@@ -33,6 +37,8 @@ tildocs notice.docx
 tildocs report.xlsx --format json -o report.json
 tildocs scan.pdf --ocr auto --lang kaz+rus+eng -o scan.txt
 tildocs photo.jpg --ocr always
+tildocs scan.tiff --ocr auto --lang kaz+rus --format json
+tildocs --list-languages
 ```
 
 ## Python API
@@ -56,10 +62,11 @@ Text and JSON keep Unicode characters. JSON contains ordered sections (Word para
 | DOCX | Main body paragraphs and tables in document order |
 | XLSX | Worksheet text and cell values/formulas, including hidden worksheets |
 | PDF | Existing text; optional OCR of empty-text pages or all pages |
-| PNG, JPEG, WebP, TIFF | Optional OCR (first frame only) |
+| PNG, JPEG, WebP | Optional OCR (first frame only; EXIF orientation corrected) |
+| TIFF | Optional OCR of every page, in order |
 | TXT, Markdown, CSV, TSV | UTF-8 text |
 
-This is a first release. It does not preserve page layout, drawings, headers, footers, nested tables, styling, or embedded document images. Legacy DOC/XLS and encrypted PDFs are unsupported. Auto OCR handles pages with no extracted text; for partially scanned pages use always mode. OCR quality varies by scan and installed language data. Review results before relying on them in official documents.
+The toolkit extracts content, not a visual facsimile. It does not preserve page layout, drawings, headers, footers, nested tables, styling, or embedded document images. Legacy DOC/XLS and encrypted PDFs are unsupported. Auto OCR handles pages with no extracted text; for partially scanned pages use always mode. OCR uses 300 DPI for ordinary PDF pages where the pixel cap permits it, and requires every requested language pack (no silent fallback). Quality varies by scan and installed language data. Review results before relying on them in official documents.
 
 Input files are read only. The CLI never overwrites an existing output file. There are basic file, Office archive, page, cell and image limits, plus an OCR timeout. These are not a sandbox: process untrusted files in a restricted environment, with updated dependencies.
 
@@ -70,12 +77,14 @@ python -m pip install ".[ocr]" reportlab
 python -m unittest discover -s tests -v
 ```
 
-Tests build synthetic documents in temporary directories; real personal or government documents are not included. OCR tests require Tesseract with the English language pack; Kazakh and Russian OCR need their respective packs.
+Tests build synthetic documents in temporary directories; real personal or government documents are not included. Multilingual tests require Tesseract, the `kaz`, `rus`, and `eng` language packs, and a DejaVu Sans font. Set `TILDOCS_REQUIRE_MULTILINGUAL_OCR=1` to make missing prerequisites a test failure, as in CI.
+
+The suite executes the real OCR engine against Kazakh PNG, Russian JPEG, mixed-language transparent PNG, EXIF-rotated photo, multi-page TIFF, and a PDF with native text plus a scanned page. It checks required phrases/dates, section order, and a character error rate (CER) of at most 5% on these controlled fixtures. This is a regression test, not an accuracy guarantee for handwriting, degraded scans, or arbitrary documents.
 
 ## Roadmap
 
 - Improve extraction of mixed-layout and scanned PDFs.
-- Add repeatable Kazakh and Russian OCR fixtures and quality measures.
+- Extend the OCR corpus with rotated, degraded and small-font public-domain/synthetic documents; report CER by language.
 - Add batch extraction and richer structured table export.
 - Collect feedback from users working with multilingual documents.
 

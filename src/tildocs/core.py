@@ -4,6 +4,7 @@ from pathlib import Path
 import csv
 import io
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -86,15 +87,43 @@ def _xlsx(path: Path, formulas: bool) -> list[Section]:
     finally:
         wb.close()
 
+def list_ocr_languages() -> list[str]:
+    """Return installed Tesseract language codes without processing a document."""
+    binary = shutil.which("tesseract")
+    if not binary:
+        raise ExtractionError("Install Tesseract and the requested language packs.")
+    try:
+        result = subprocess.run([binary, "--list-langs"], capture_output=True,
+                                timeout=10, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ExtractionError("Could not query installed Tesseract languages.") from exc
+    if result.returncode:
+        raise ExtractionError("Could not list Tesseract languages. Check the tessdata directory.")
+    lines = result.stdout.decode("utf-8", errors="replace").splitlines()
+    return sorted({line.strip() for line in lines
+                   if re.fullmatch(r"[a-zA-Z0-9_]+", line.strip())})
+
+
 def _ocr(image, language: str) -> str:
     if not re.fullmatch(r"[a-zA-Z0-9_]+(?:\+[a-zA-Z0-9_]+)*", language):
         raise ExtractionError("Invalid OCR language, use codes such as kaz+rus+eng.")
-    if not shutil.which("tesseract"):
-        raise ExtractionError("Install Tesseract and the requested language packs.")
     if image.width * image.height > MAX_PIXELS:
         raise ExtractionError("Image exceeds the OCR pixel limit.")
+    missing = sorted(set(language.split("+")) - set(list_ocr_languages()))
+    if missing:
+        raise ExtractionError("Missing Tesseract language packs: " + ", ".join(missing)
+                              + ". Run tildocs --list-languages.")
+    from PIL import Image, ImageOps
+    # Phone photos can be stored sideways; transparent backgrounds should be white.
+    oriented = ImageOps.exif_transpose(image)
+    if "A" in oriented.getbands() or "transparency" in oriented.info:
+        rgba = oriented.convert("RGBA")
+        rgb = Image.new("RGB", rgba.size, "white")
+        rgb.paste(rgba, mask=rgba.getchannel("A"))
+    else:
+        rgb = oriented.convert("RGB")
     buf = io.BytesIO()
-    image.convert("RGB").save(buf, format="PNG")
+    rgb.save(buf, format="PNG")
     try:
         result = subprocess.run(
             ["tesseract", "stdin", "stdout", "-l", language],
@@ -107,12 +136,42 @@ def _ocr(image, language: str) -> str:
                               result.stderr.decode("utf-8", errors="replace")[:1000])
     return result.stdout.decode("utf-8", errors="replace").strip()
 
-def _image(path: Path, language: str) -> str:
+def _image(path: Path, language: str) -> list[Section]:
     from PIL import Image
     with Image.open(path) as img:
-        if img.width * img.height > MAX_PIXELS:
-            raise ExtractionError("Image exceeds the OCR pixel limit.")
-        return _ocr(img, language)
+        # Multi-page TIFF is a common scanner output. Other formats keep their
+        # historical first-frame behavior (animated images are not documents).
+        count = img.n_frames if img.format == "TIFF" else 1
+        if count > MAX_PAGES:
+            raise ExtractionError("TIFF exceeds the page limit.")
+        sections = []
+        for i in range(count):
+            img.seek(i)
+            if img.width * img.height > MAX_PIXELS:
+                raise ExtractionError("Image exceeds the OCR pixel limit.")
+            sections.append(Section("image" if count == 1 else f"page {i+1}",
+                                    _ocr(img, language), "ocr"))
+        return sections
+
+def _pdf_scale(width: float, height: float) -> float:
+    """Aim for 300 DPI without exceeding the rounded bitmap pixel budget."""
+    if not (math.isfinite(width) and math.isfinite(height) and width > 0 and height > 0):
+        raise ExtractionError("Invalid PDF page dimensions.")
+    # PDFium rounds each dimension up, including very narrow pages.
+    upper = min(300 / 72, MAX_PIXELS / max(width, height))
+    if math.ceil(width * upper) * math.ceil(height * upper) <= MAX_PIXELS:
+        return upper
+    lower = 0.0
+    for _ in range(48):
+        mid = (lower + upper) / 2
+        if math.ceil(width * mid) * math.ceil(height * mid) <= MAX_PIXELS:
+            lower = mid
+        else:
+            upper = mid
+    if lower == 0:
+        raise ExtractionError("PDF page cannot be rendered within the pixel limit.")
+    return lower
+
 
 def _pdf(path: Path, ocr: str, language: str) -> tuple[list[Section], list[str]]:
     from pypdf import PdfReader
@@ -135,7 +194,7 @@ def _pdf(path: Path, ocr: str, language: str) -> tuple[list[Section], list[str]]
                     rendered_page = renderer[i]
                     try:
                         width, height = rendered_page.get_size()
-                        scale = min(3.0, (MAX_PIXELS / max(1, width * height)) ** 0.5)
+                        scale = _pdf_scale(width, height)
                         bitmap = rendered_page.render(scale=scale)
                         try:
                             text = _ocr(bitmap.to_pil(), language)
@@ -175,7 +234,9 @@ def extract(file: str | Path, *, ocr: str = "off",
         elif ext in {"png", "jpg", "jpeg", "webp", "tif", "tiff"}:
             if ocr == "off":
                 raise ExtractionError("Images require --ocr auto or --ocr always.")
-            sections = [Section("image", _image(path, language), "ocr")]
+            sections = _image(path, language)
+            warnings.extend(f"{section.label.capitalize()}: no text extracted."
+                            for section in sections if not section.text)
         elif ext in {"txt", "md", "csv", "tsv"}:
             sections = [Section("text", path.read_text(encoding="utf-8-sig"))]
         else:

@@ -13,6 +13,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr-eng
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr-eng tesseract-ocr-kaz tesseract-ocr-rus fonts-dejavu-core
       - run: python -m pip install ".[ocr]" reportlab
-      - run: python -m unittest discover -s tests -v
+      - run: TILDOCS_REQUIRE_MULTILINGUAL_OCR=1 python -m unittest discover -s tests -v
