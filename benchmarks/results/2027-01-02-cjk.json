@@ -1,0 +1,70 @@
+[
+  {
+    "language": "chi_sim",
+    "reference": "文件登记编号：2027-045\n申请日期：2027年2月18日\n附件：共3页。",
+    "observed": "文件登记编号: 2027-045\n申请日 用|    2027年2月18日\n附件: 共3页。",
+    "raw": {
+      "char_errors": 8,
+      "reference_chars": 39,
+      "fields_ok": 3,
+      "fields_total": 3
+    },
+    "compact": {
+      "char_errors": 4,
+      "reference_chars": 37,
+      "fields_ok": 3,
+      "fields_total": 3
+    }
+  },
+  {
+    "language": "chi_tra",
+    "reference": "文件登記編號：2027-046\n申請日期：2027年3月19日\n附件：共5頁。",
+    "observed": "文件登記編號 : 2027-046\n申請日期 : 2027年3月19日\n附件:共5頁。",
+    "raw": {
+      "char_errors": 7,
+      "reference_chars": 39,
+      "fields_ok": 3,
+      "fields_total": 3
+    },
+    "compact": {
+      "char_errors": 3,
+      "reference_chars": 37,
+      "fields_ok": 3,
+      "fields_total": 3
+    }
+  },
+  {
+    "language": "chi_sim+eng",
+    "reference": "合同编号：CN-803\nDocument date: 2027-04-02\n付款金额：1200 元。",
+    "observed": "合同编号: CN-803\nDocument date: 2027-04-02\nMEX<E Si: 1200 元。",
+    "raw": {
+      "char_errors": 12,
+      "reference_chars": 50,
+      "fields_ok": 3,
+      "fields_total": 3
+    },
+    "compact": {
+      "char_errors": 9,
+      "reference_chars": 45,
+      "fields_ok": 3,
+      "fields_total": 3
+    }
+  },
+  {
+    "language": "chi_tra+eng",
+    "reference": "合約編號：TW-908\nInvoice total: 3200 TWD\n檢查完成。",
+    "observed": "合約編號 : TW-908\nInvoice total: 3200 TWD",
+    "raw": {
+      "char_errors": 9,
+      "reference_chars": 41,
+      "fields_ok": 2,
+      "fields_total": 3
+    },
+    "compact": {
+      "char_errors": 6,
+      "reference_chars": 36,
+      "fields_ok": 2,
+      "fields_total": 3
+    }
+  }
+]
