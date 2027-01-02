@@ -1,0 +1,581 @@
+{
+  "method": "tildocs",
+  "versions": {
+    "rapidocr": "3.10.1",
+    "onnxruntime": "1.32.0",
+    "Pillow": "13.0.0"
+  },
+  "summary": {
+    "baseline": {
+      "cer": 0.008141112618724558,
+      "fields_ok": 109,
+      "fields_total": 110,
+      "median_seconds": 0.19295
+    },
+    "holdout": {
+      "cer": 0.03249475890985325,
+      "fields_ok": 59,
+      "fields_total": 60,
+      "median_seconds": 0.1759
+    }
+  },
+  "by_fixture": {
+    "kk-act": {
+      "cer": 0.16374269005847952,
+      "fields_ok": 9,
+      "fields_total": 9,
+      "median_seconds": 0.1727
+    },
+    "kk-memo": {
+      "cer": 0.0034782608695652175,
+      "fields_ok": 15,
+      "fields_total": 15,
+      "median_seconds": 0.1844
+    },
+    "kk-order": {
+      "cer": 0.0,
+      "fields_ok": 20,
+      "fields_total": 20,
+      "median_seconds": 0.1802
+    },
+    "kk-report": {
+      "cer": 0.0,
+      "fields_ok": 9,
+      "fields_total": 9,
+      "median_seconds": 0.1759
+    },
+    "kk-ru-en": {
+      "cer": 0.0,
+      "fields_ok": 9,
+      "fields_total": 9,
+      "median_seconds": 0.2149
+    },
+    "kk-ru-en-mixed": {
+      "cer": 0.027419354838709678,
+      "fields_ok": 15,
+      "fields_total": 15,
+      "median_seconds": 0.2601
+    },
+    "kk-ru-mixed": {
+      "cer": 0.0014388489208633094,
+      "fields_ok": 20,
+      "fields_total": 20,
+      "median_seconds": 0.2107
+    },
+    "kk-ru-money": {
+      "cer": 0.0,
+      "fields_ok": 9,
+      "fields_total": 9,
+      "median_seconds": 0.1568
+    },
+    "ru-contract": {
+      "cer": 0.006349206349206349,
+      "fields_ok": 12,
+      "fields_total": 12,
+      "median_seconds": 0.1691
+    },
+    "ru-kk-table-text": {
+      "cer": 0.013333333333333334,
+      "fields_ok": 11,
+      "fields_total": 12,
+      "median_seconds": 0.2012
+    },
+    "ru-memo": {
+      "cer": 0.013793103448275862,
+      "fields_ok": 19,
+      "fields_total": 20,
+      "median_seconds": 0.1905
+    },
+    "ru-order": {
+      "cer": 0.0032258064516129032,
+      "fields_ok": 20,
+      "fields_total": 20,
+      "median_seconds": 0.176
+    }
+  },
+  "rows": [
+    {
+      "group": "baseline",
+      "fixture": "kk-memo",
+      "variant": "clean",
+      "char_errors": 1,
+      "reference_chars": 115,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2315
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-memo",
+      "variant": "small",
+      "char_errors": 0,
+      "reference_chars": 115,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1497
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-memo",
+      "variant": "low_contrast",
+      "char_errors": 0,
+      "reference_chars": 115,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1996
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-memo",
+      "variant": "skew_blur",
+      "char_errors": 0,
+      "reference_chars": 115,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1796
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-memo",
+      "variant": "phone_exif",
+      "char_errors": 1,
+      "reference_chars": 115,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1844
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-order",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1592
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-order",
+      "variant": "small",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1345
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-order",
+      "variant": "low_contrast",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1802
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-order",
+      "variant": "skew_blur",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1915
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-order",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1944
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-memo",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 116,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2838
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-memo",
+      "variant": "small",
+      "char_errors": 0,
+      "reference_chars": 116,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1692
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-memo",
+      "variant": "low_contrast",
+      "char_errors": 0,
+      "reference_chars": 116,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1905
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-memo",
+      "variant": "skew_blur",
+      "char_errors": 8,
+      "reference_chars": 116,
+      "fields_ok": 3,
+      "fields_total": 4,
+      "seconds": 0.182
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-memo",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 116,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2012
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-order",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 124,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1724
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-order",
+      "variant": "small",
+      "char_errors": 0,
+      "reference_chars": 124,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1744
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-order",
+      "variant": "low_contrast",
+      "char_errors": 0,
+      "reference_chars": 124,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2039
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-order",
+      "variant": "skew_blur",
+      "char_errors": 2,
+      "reference_chars": 124,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.176
+    },
+    {
+      "group": "baseline",
+      "fixture": "ru-order",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 124,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2074
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-mixed",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 139,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2107
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-mixed",
+      "variant": "small",
+      "char_errors": 0,
+      "reference_chars": 139,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1773
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-mixed",
+      "variant": "low_contrast",
+      "char_errors": 0,
+      "reference_chars": 139,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2188
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-mixed",
+      "variant": "skew_blur",
+      "char_errors": 1,
+      "reference_chars": 139,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2106
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-mixed",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 139,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2246
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-en-mixed",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 124,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2892
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-en-mixed",
+      "variant": "small",
+      "char_errors": 2,
+      "reference_chars": 124,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1879
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-en-mixed",
+      "variant": "low_contrast",
+      "char_errors": 12,
+      "reference_chars": 124,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2601
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-en-mixed",
+      "variant": "skew_blur",
+      "char_errors": 3,
+      "reference_chars": 124,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2271
+    },
+    {
+      "group": "baseline",
+      "fixture": "kk-ru-en-mixed",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 124,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2756
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-act",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 114,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1727
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-act",
+      "variant": "skew_blur",
+      "char_errors": 56,
+      "reference_chars": 114,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1759
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-act",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 114,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1611
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-report",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1732
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-report",
+      "variant": "skew_blur",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1759
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-report",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 119,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1952
+    },
+    {
+      "group": "holdout",
+      "fixture": "ru-contract",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 105,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1691
+    },
+    {
+      "group": "holdout",
+      "fixture": "ru-contract",
+      "variant": "skew_blur",
+      "char_errors": 2,
+      "reference_chars": 105,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1675
+    },
+    {
+      "group": "holdout",
+      "fixture": "ru-contract",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 105,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2306
+    },
+    {
+      "group": "holdout",
+      "fixture": "ru-kk-table-text",
+      "variant": "clean",
+      "char_errors": 1,
+      "reference_chars": 100,
+      "fields_ok": 3,
+      "fields_total": 4,
+      "seconds": 0.209
+    },
+    {
+      "group": "holdout",
+      "fixture": "ru-kk-table-text",
+      "variant": "skew_blur",
+      "char_errors": 3,
+      "reference_chars": 100,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.2012
+    },
+    {
+      "group": "holdout",
+      "fixture": "ru-kk-table-text",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 100,
+      "fields_ok": 4,
+      "fields_total": 4,
+      "seconds": 0.1786
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-ru-money",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 97,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1409
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-ru-money",
+      "variant": "skew_blur",
+      "char_errors": 0,
+      "reference_chars": 97,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1654
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-ru-money",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 97,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1568
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-ru-en",
+      "variant": "clean",
+      "char_errors": 0,
+      "reference_chars": 101,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2403
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-ru-en",
+      "variant": "skew_blur",
+      "char_errors": 0,
+      "reference_chars": 101,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.2149
+    },
+    {
+      "group": "holdout",
+      "fixture": "kk-ru-en",
+      "variant": "phone_exif",
+      "char_errors": 0,
+      "reference_chars": 101,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "seconds": 0.1988
+    }
+  ],
+  "elapsed_seconds": 10.473155421000001,
+  "peak_rss_self_kib": 30140,
+  "peak_rss_largest_child_kib": 49520
+}
